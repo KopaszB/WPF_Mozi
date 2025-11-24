@@ -1,0 +1,103 @@
+﻿<Window x:Class="WPF_Mozi.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WPF_Mozi"
+        mc:Ignorable="d"
+        Title="Mozi alkalmazás" Height="500" Width="900">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="300" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+
+        <!-- Bal oldal: űrlap + szűrés -->
+        <StackPanel Margin="10" 
+                    Grid.Column="0" 
+                    VerticalAlignment="Stretch">
+            
+            <TextBlock Text="Cím:" />
+            <TextBox x:Name="txtCim" 
+                     Margin="0 5 0 10" />
+
+
+            <TextBlock Text="Hossz (perc):" />
+            <TextBox x:Name="txtHossz" 
+                     Margin="0 5 0 10" />
+
+
+            <TextBlock Text="Korhatár:" />
+            <TextBox x:Name="txtKorhatar" 
+                     Margin="0 5 0 10" />
+
+
+            <TextBlock Text="Műfaj:" />
+            <TextBox x:Name="txtMufaj" 
+                     Margin="0 5 0 10" />
+
+
+            <StackPanel Orientation="Horizontal" 
+                        Margin="0 10 0 10">
+                <Button Content="Hozzáadás" 
+                        Width="90" 
+                        Margin="2" 
+                        Click="Hozzaad_Button_Click"/>
+                <Button Content="Módosítás" 
+                        Width="90" 
+                        Margin="2" 
+                         Click="Modosit_Button_Click"/>
+            </StackPanel>
+
+
+            <StackPanel Orientation="Horizontal">
+                <Button Content="Törlés" 
+                        Width="90" 
+                        Margin="2" 
+                         Click="Torles_Button_Click"/>
+                <Button Content="Frissítés" 
+                        Width="90" 
+                        Margin="2" 
+                         Click="Frissites_Button_Click"/>
+            </StackPanel>
+
+
+            <Separator Margin="0 15 0 10" />
+            <TextBlock Text="Szűrés korhatár szerint:" 
+                       FontWeight="Bold" />
+
+
+            <StackPanel>
+                <RadioButton Content="Összes" 
+                             GroupName="korhatar" 
+                             IsChecked="True" 
+                             />
+                <RadioButton Content="KN" 
+                             GroupName="korhatar" 
+                             Checked="RadioButton_Checked"/>
+                <RadioButton Content="6" 
+                             GroupName="korhatar" 
+                              Checked="RadioButton_Checked"/>
+                <RadioButton Content="12" 
+                             GroupName="korhatar" 
+                              Checked="RadioButton_Checked"/>
+                <RadioButton Content="16" 
+                             GroupName="korhatar" 
+                              Checked="RadioButton_Checked"/>
+                <RadioButton Content="18" 
+                             GroupName="korhatar" 
+                              Checked="RadioButton_Checked"/>
+            </StackPanel>
+        </StackPanel>
+
+
+        <!-- Jobb oldal: DataGrid -->
+        <DataGrid x:Name="dgFilmek" 
+                  Grid.Column="1" 
+                  Margin="10" 
+                  AutoGenerateColumns="True"
+                  SelectionChanged="dgFilmek_SelectionChanged"
+        />
+    </Grid>
+</Window>
